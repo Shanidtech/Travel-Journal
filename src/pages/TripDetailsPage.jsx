@@ -16,7 +16,10 @@ import { deleteTrip, toggleFavorite } from '../features/trips/tripsSlice';
 import { selectTripById } from '../features/trips/tripSelectors';
 import { useToast } from '../hooks/useToast';
 import { calculateTripDays, formatDateRange } from '../utils/date';
-import { FALLBACK_IMAGE, handleImageError } from '../utils/images';
+import { FALLBACK_IMAGE } from '../utils/images';
+import { cleanupUnreferencedImages } from '../services/imageStorage';
+import { selectAllTrips } from '../features/trips/tripSelectors';
+import StoredImage from '../components/common/StoredImage';
 import Gallery from '../components/gallery/Gallery';
 import Lightbox from '../components/gallery/Lightbox';
 import ConfirmModal from '../components/common/ConfirmModal';
@@ -28,6 +31,7 @@ export default function TripDetailsPage() {
   const { showToast } = useToast();
 
   const trip = useSelector(selectTripById(id));
+  const allTrips = useSelector(selectAllTrips);
 
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
@@ -75,7 +79,10 @@ export default function TripDetailsPage() {
   };
 
   const handleConfirmDelete = () => {
+    const candidateRefs = [trip.coverImage, ...(trip.gallery || [])];
+    const remainingTrips = allTrips.filter((t) => t.id !== trip.id);
     dispatch(deleteTrip(trip.id));
+    cleanupUnreferencedImages(candidateRefs, remainingTrips);
     showToast(`Deleted "${trip.title}"`, { type: 'success' });
     setDeleteModalOpen(false);
     navigate('/');
@@ -85,10 +92,9 @@ export default function TripDetailsPage() {
     <main>
       {/* Full-Width Cinematic Cover */}
       <section className="relative isolate min-h-[58vh] overflow-hidden border-b border-[var(--border-subtle)] bg-[#0d1713] text-[#f2ede2] sm:min-h-[66vh]">
-        <img
+        <StoredImage
           src={coverSrc}
           alt={`${trip.title} — ${trip.place}, ${trip.country}`}
-          onError={handleImageError}
           className="absolute inset-0 -z-20 h-full w-full object-cover"
         />
         <div

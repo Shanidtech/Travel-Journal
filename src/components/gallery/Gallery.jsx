@@ -1,5 +1,5 @@
 import { Camera, Expand } from 'lucide-react';
-import { handleImageError } from '../../utils/images';
+import StoredImage from '../common/StoredImage';
 
 export default function Gallery({ images, title, place, country, onOpenImage }) {
   if (!Array.isArray(images) || images.length === 0) {
@@ -42,10 +42,9 @@ export default function Gallery({ images, title, place, country, onOpenImage }) 
             className="editorial-card group relative overflow-hidden text-left"
           >
             <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--bg-muted)]">
-              <img
+              <StoredImage
                 src={src}
                 alt={`${title} in ${place}, ${country} — photo ${index + 1}`}
-                onError={handleImageError}
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
               />
             </div>

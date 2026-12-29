@@ -12,7 +12,7 @@ import {
 import { toggleFavorite } from '../../features/trips/tripsSlice';
 import { useToast } from '../../hooks/useToast';
 import { calculateTripDays, formatDateRange } from '../../utils/date';
-import { handleImageError } from '../../utils/images';
+import StoredImage from '../common/StoredImage';
 
 export default function TripCard({ trip, onRequestDelete }) {
   const dispatch = useDispatch();
@@ -35,10 +35,9 @@ export default function TripCard({ trip, onRequestDelete }) {
       {/* Cover Image */}
       <div className="relative aspect-[16/10] overflow-hidden bg-[var(--bg-muted)]">
         <Link to={`/trip/${trip.id}`} className="block h-full w-full">
-          <img
+          <StoredImage
             src={trip.coverImage}
             alt={`${trip.place}, ${trip.country}`}
-            onError={handleImageError}
             className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
           />
         </Link>

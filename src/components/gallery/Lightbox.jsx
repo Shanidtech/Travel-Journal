@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { handleImageError } from '../../utils/images';
+import StoredImage from '../common/StoredImage';
 
 export default function Lightbox({
   images,
@@ -128,10 +128,9 @@ export default function Lightbox({
           onClick={(e) => e.stopPropagation()}
           className="flex max-h-[76vh] max-w-5xl items-center justify-center"
         >
-          <img
+          <StoredImage
             src={currentSrc}
             alt={`${title} — photograph ${safeIndex + 1} of ${images.length}`}
-            onError={handleImageError}
             className="max-h-[76vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
           />
         </figure>
@@ -167,10 +166,9 @@ export default function Lightbox({
                   : 'border-white/15 opacity-55 hover:opacity-90'
               }`}
             >
-              <img
+              <StoredImage
                 src={src}
                 alt=""
-                onError={handleImageError}
                 className="h-full w-full object-cover"
               />
             </button>

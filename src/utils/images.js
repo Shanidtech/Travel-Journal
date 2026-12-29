@@ -1,3 +1,5 @@
+import { isIdbImageRef } from '../services/imageStorage';
+
 export const FALLBACK_IMAGE = '/images/trips/fallback.svg';
 export const HERO_IMAGE = '/images/trips/hero-journal.svg';
 export const MAX_IMAGE_FILE_SIZE_BYTES = 4 * 1024 * 1024; // 4 MB
@@ -25,7 +27,7 @@ export function handleImageError(event) {
 }
 
 /**
- * Validate whether an image source is a local path, data URL, or valid http(s) URL.
+ * Validate whether an image source is a local path, data URL, idb:// ref, or valid http(s) URL.
  */
 export function isValidImageSource(value) {
   if (!value || typeof value !== 'string') return false;
@@ -33,6 +35,7 @@ export function isValidImageSource(value) {
   if (!trimmed) return false;
   if (trimmed.startsWith('/images/')) return true;
   if (trimmed.startsWith('data:image/')) return true;
+  if (isIdbImageRef(trimmed)) return true;
   try {
     const parsed = new URL(trimmed);
     return parsed.protocol === 'http:' || parsed.protocol === 'https:';
@@ -42,20 +45,29 @@ export function isValidImageSource(value) {
 }
 
 /**
+ * Validate a user-selected image File for MIME type and size.
+ */
+export function validateImageFile(file) {
+  if (!file) {
+    return 'No file selected.';
+  }
+  if (!file.type || !file.type.startsWith('image/')) {
+    return `"${file.name}" is not a supported image file.`;
+  }
+  if (file.size > MAX_IMAGE_FILE_SIZE_BYTES) {
+    return `"${file.name}" exceeds the 4 MB size limit.`;
+  }
+  return null;
+}
+
+/**
  * Read a user-selected image File into a serializable Data URL.
  */
 export function readImageFileAsDataUrl(file) {
   return new Promise((resolve, reject) => {
-    if (!file) {
-      reject(new Error('No file selected.'));
-      return;
-    }
-    if (!file.type.startsWith('image/')) {
-      reject(new Error(`"${file.name}" is not a supported image file.`));
-      return;
-    }
-    if (file.size > MAX_IMAGE_FILE_SIZE_BYTES) {
-      reject(new Error(`"${file.name}" exceeds the 4 MB size limit.`));
+    const validationError = validateImageFile(file);
+    if (validationError) {
+      reject(new Error(validationError));
       return;
     }
     const reader = new FileReader();

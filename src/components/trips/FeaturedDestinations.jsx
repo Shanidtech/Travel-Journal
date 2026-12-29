@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import { ArrowUpRight, MapPin, Star } from 'lucide-react';
 import { selectAllTrips } from '../../features/trips/tripSelectors';
 import { formatDateRange } from '../../utils/date';
-import { handleImageError } from '../../utils/images';
+import StoredImage from '../common/StoredImage';
 
 export default function FeaturedDestinations() {
   const allTrips = useSelector(selectAllTrips);
@@ -49,10 +49,9 @@ export default function FeaturedDestinations() {
             to={`/trip/${leadTrip.id}`}
             className="editorial-card group relative flex min-h-[380px] flex-col justify-end overflow-hidden lg:col-span-7 lg:min-h-[460px]"
           >
-            <img
+            <StoredImage
               src={leadTrip.coverImage}
               alt={`${leadTrip.place}, ${leadTrip.country}`}
-              onError={handleImageError}
               className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
             />
             <div
@@ -97,10 +96,9 @@ export default function FeaturedDestinations() {
               to={`/trip/${trip.id}`}
               className="editorial-card group relative flex min-h-[218px] flex-1 flex-col justify-end overflow-hidden"
             >
-              <img
+              <StoredImage
                 src={trip.coverImage}
                 alt={`${trip.place}, ${trip.country}`}
-                onError={handleImageError}
                 className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
               />
               <div

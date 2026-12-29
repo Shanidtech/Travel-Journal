@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpDown, Calendar, MapPin, Star } from 'lucide-react';
 import { formatDateRange } from '../../utils/date';
-import { handleImageError } from '../../utils/images';
+import StoredImage from '../common/StoredImage';
 
 export default function TripTimeline({ trips }) {
   const [order, setOrder] = useState('newest');
@@ -73,10 +73,9 @@ export default function TripTimeline({ trips }) {
 
                     <div className="mt-4 overflow-hidden rounded-xl bg-[var(--bg-muted)]">
                       <Link to={`/trip/${trip.id}`}>
-                        <img
+                        <StoredImage
                           src={trip.coverImage}
                           alt={`${trip.place}, ${trip.country}`}
-                          onError={handleImageError}
                           className="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                         />
                       </Link>

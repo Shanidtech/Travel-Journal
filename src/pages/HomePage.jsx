@@ -12,6 +12,7 @@ import {
   selectTravelStats,
 } from '../features/trips/tripSelectors';
 import { useToast } from '../hooks/useToast';
+import { cleanupUnreferencedImages } from '../services/imageStorage';
 import HeroSection from '../components/trips/HeroSection';
 import FeaturedDestinations from '../components/trips/FeaturedDestinations';
 import SearchFilterBar from '../components/trips/SearchFilterBar';
@@ -44,7 +45,13 @@ export default function HomePage() {
 
   const handleConfirmDelete = () => {
     if (!tripToDelete) return;
+    const candidateRefs = [
+      tripToDelete.coverImage,
+      ...(tripToDelete.gallery || []),
+    ];
+    const remainingTrips = allTrips.filter((t) => t.id !== tripToDelete.id);
     dispatch(deleteTrip(tripToDelete.id));
+    cleanupUnreferencedImages(candidateRefs, remainingTrips);
     showToast(`Deleted "${tripToDelete.title}"`, { type: 'success' });
     setTripToDelete(null);
   };

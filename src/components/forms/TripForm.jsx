@@ -11,13 +11,13 @@ import {
   Upload,
 } from 'lucide-react';
 import { TRIP_CATEGORIES } from '../../data/sampleTrips';
+import { useImageUpload } from '../../hooks/useImageUpload';
 import {
   SAMPLE_LOCAL_IMAGES,
-  handleImageError,
   isValidImageSource,
-  readImageFileAsDataUrl,
 } from '../../utils/images';
 import { formatDateRange } from '../../utils/date';
+import StoredImage from '../common/StoredImage';
 import {
   validateStep1,
   validateStep2,
@@ -73,6 +73,8 @@ export default function TripForm({
 
   const coverFileRef = useRef(null);
   const galleryFileRef = useRef(null);
+  const { isUploading, uploadSingleFile, uploadMultipleFiles } =
+    useImageUpload();
 
   const updateField = (field, value) => {
     setValues((prev) => ({ ...prev, [field]: value }));
@@ -148,8 +150,8 @@ export default function TripForm({
     const file = fileList?.[0];
     if (!file) return;
     try {
-      const dataUrl = await readImageFileAsDataUrl(file);
-      updateField('coverImage', dataUrl);
+      const idbRef = await uploadSingleFile(file);
+      updateField('coverImage', idbRef);
       setCoverUrlInput('');
     } catch (err) {
       setErrors((prev) => ({ ...prev, coverImage: err.message }));
@@ -159,17 +161,20 @@ export default function TripForm({
   const handleGalleryFiles = async (fileList) => {
     const files = Array.from(fileList || []);
     if (files.length === 0) return;
-    const loaded = [];
-    for (const file of files) {
-      try {
-        const dataUrl = await readImageFileAsDataUrl(file);
-        loaded.push(dataUrl);
-      } catch (err) {
-        setErrors((prev) => ({ ...prev, gallery: err.message }));
+    try {
+      const uploadedRefs = await uploadMultipleFiles(files);
+      if (uploadedRefs.length > 0) {
+        updateField('gallery', [...values.gallery, ...uploadedRefs]);
       }
-    }
-    if (loaded.length > 0) {
-      updateField('gallery', [...values.gallery, ...loaded]);
+      if (uploadedRefs.length < files.length) {
+        setErrors((prev) => ({
+          ...prev,
+          gallery:
+            'Some files were skipped (only image files under 4 MB are supported).',
+        }));
+      }
+    } catch (err) {
+      setErrors((prev) => ({ ...prev, gallery: err.message }));
     }
   };
 
@@ -480,10 +485,9 @@ export default function TripForm({
 
               {values.coverImage ? (
                 <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted)]">
-                  <img
+                  <StoredImage
                     src={values.coverImage}
                     alt="Selected cover preview"
-                    onError={handleImageError}
                     className="aspect-[16/9] max-h-80 w-full object-cover"
                   />
                 </div>
@@ -516,7 +520,9 @@ export default function TripForm({
                 >
                   <Upload className="h-7 w-7 text-[var(--accent-gold)]" />
                   <p className="mt-3 text-sm font-medium text-[var(--text-primary)]">
-                    Drag &amp; drop a cover image, or click to browse
+                    {isUploading
+                      ? 'Saving image to local storage...'
+                      : 'Drag & drop a cover image, or click to browse'}
                   </p>
                   <p className="mt-1 text-xs text-[var(--text-muted)]">
                     PNG, JPG, WebP, or SVG up to 4 MB
@@ -660,10 +666,9 @@ export default function TripForm({
                       key={`${imgSrc.slice(0, 32)}-${idx}`}
                       className="group relative overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)]"
                     >
-                      <img
+                      <StoredImage
                         src={imgSrc}
                         alt={`Gallery item ${idx + 1}`}
-                        onError={handleImageError}
                         className="aspect-[4/3] w-full object-cover"
                       />
                       <button
@@ -767,10 +772,9 @@ export default function TripForm({
             </div>
 
             <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-              <img
+              <StoredImage
                 src={values.coverImage}
                 alt={values.title}
-                onError={handleImageError}
                 className="aspect-[16/9] max-h-72 w-full object-cover"
               />
               <div className="space-y-4 p-6">
@@ -820,11 +824,10 @@ export default function TripForm({
                     </p>
                     <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
                       {values.gallery.map((src, idx) => (
-                        <img
+                        <StoredImage
                           key={`${src.slice(0, 24)}-${idx}`}
                           src={src}
                           alt={`Review gallery ${idx + 1}`}
-                          onError={handleImageError}
                           className="aspect-square w-full rounded-lg object-cover"
                         />
                       ))}

@@ -2,8 +2,12 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { ArrowLeft, Compass } from 'lucide-react';
 import { editTrip } from '../features/trips/tripsSlice';
-import { selectTripById } from '../features/trips/tripSelectors';
+import {
+  selectAllTrips,
+  selectTripById,
+} from '../features/trips/tripSelectors';
 import { useToast } from '../hooks/useToast';
+import { cleanupUnreferencedImages } from '../services/imageStorage';
 import TripForm from '../components/forms/TripForm';
 
 export default function EditTripPage() {
@@ -13,6 +17,7 @@ export default function EditTripPage() {
   const { showToast } = useToast();
 
   const trip = useSelector(selectTripById(id));
+  const allTrips = useSelector(selectAllTrips);
 
   if (!trip) {
     return (
@@ -36,6 +41,7 @@ export default function EditTripPage() {
   }
 
   const handleUpdateTrip = (formData) => {
+    const previousRefs = [trip.coverImage, ...(trip.gallery || [])];
     const updatedTrip = {
       ...trip,
       ...formData,
@@ -43,7 +49,12 @@ export default function EditTripPage() {
       isFavorite: Boolean(trip.isFavorite),
     };
 
+    const updatedTrips = allTrips.map((t) =>
+      t.id === trip.id ? updatedTrip : t
+    );
+
     dispatch(editTrip(updatedTrip));
+    cleanupUnreferencedImages(previousRefs, updatedTrips);
     showToast(`Updated "${updatedTrip.title}"`, { type: 'success' });
     navigate(`/trip/${trip.id}`);
   };

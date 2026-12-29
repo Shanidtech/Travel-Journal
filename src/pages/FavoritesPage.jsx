@@ -3,20 +3,31 @@ import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Compass, Heart } from 'lucide-react';
 import { deleteTrip } from '../features/trips/tripsSlice';
-import { selectFavoriteTrips } from '../features/trips/tripSelectors';
+import {
+  selectAllTrips,
+  selectFavoriteTrips,
+} from '../features/trips/tripSelectors';
 import { useToast } from '../hooks/useToast';
+import { cleanupUnreferencedImages } from '../services/imageStorage';
 import TripCard from '../components/trips/TripCard';
 import ConfirmModal from '../components/common/ConfirmModal';
 
 export default function FavoritesPage() {
   const dispatch = useDispatch();
   const { showToast } = useToast();
+  const allTrips = useSelector(selectAllTrips);
   const favoriteTrips = useSelector(selectFavoriteTrips);
   const [tripToDelete, setTripToDelete] = useState(null);
 
   const handleConfirmDelete = () => {
     if (!tripToDelete) return;
+    const candidateRefs = [
+      tripToDelete.coverImage,
+      ...(tripToDelete.gallery || []),
+    ];
+    const remainingTrips = allTrips.filter((t) => t.id !== tripToDelete.id);
     dispatch(deleteTrip(tripToDelete.id));
+    cleanupUnreferencedImages(candidateRefs, remainingTrips);
     showToast(`Deleted "${tripToDelete.title}"`, { type: 'success' });
     setTripToDelete(null);
   };
