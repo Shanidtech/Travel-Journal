@@ -156,6 +156,7 @@ export default function Navbar() {
               )
             }
             aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)]"
           >
@@ -170,7 +171,10 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-5 py-5 lg:hidden">
+        <div
+          id="mobile-nav-menu"
+          className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-5 py-5 lg:hidden"
+        >
           <div className="flex flex-col gap-3">
             <NavLink to="/" end className={navLinkClass}>
               Home

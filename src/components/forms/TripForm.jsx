@@ -296,13 +296,18 @@ export default function TripForm({
                 <input
                   id="trip-title"
                   type="text"
+                  required
+                  aria-invalid={Boolean(errors.title)}
+                  aria-describedby={errors.title ? 'trip-title-error' : undefined}
                   value={values.title}
                   onChange={(e) => updateField('title', e.target.value)}
                   placeholder="e.g. Misty Morning Tea in Arashiyama"
                   className="editorial-input"
                 />
                 {errors.title && (
-                  <p className="mt-1.5 text-xs text-red-500">{errors.title}</p>
+                  <p id="trip-title-error" role="alert" className="mt-1.5 text-xs text-red-500">
+                    {errors.title}
+                  </p>
                 )}
               </div>
 
@@ -730,13 +735,18 @@ export default function TripForm({
               <textarea
                 id="trip-story"
                 rows={7}
+                required
+                aria-invalid={Boolean(errors.story)}
+                aria-describedby={errors.story ? 'trip-story-error' : undefined}
                 value={values.story}
                 onChange={(e) => updateField('story', e.target.value)}
                 placeholder="Describe the atmosphere, people, light, and experiences that defined this journey..."
                 className="editorial-input resize-y leading-relaxed"
               />
               {errors.story && (
-                <p className="mt-1.5 text-xs text-red-500">{errors.story}</p>
+                <p id="trip-story-error" role="alert" className="mt-1.5 text-xs text-red-500">
+                  {errors.story}
+                </p>
               )}
             </div>
 

@@ -9,6 +9,7 @@ export default function Lightbox({
   onClose,
   onChangeIndex,
 }) {
+  const dialogRef = useRef(null);
   const closeButtonRef = useRef(null);
   const previousFocusRef = useRef(null);
   const isOpen = activeIndex !== null && activeIndex >= 0 && images.length > 0;
@@ -44,6 +45,20 @@ export default function Lightbox({
       } else if (event.key === 'ArrowRight' && images.length > 1) {
         event.preventDefault();
         onChangeIndex((activeIndex + 1) % images.length);
+      } else if (event.key === 'Tab' && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll(
+          'button, [href], [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -80,6 +95,7 @@ export default function Lightbox({
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={`${title} photo lightbox`}
