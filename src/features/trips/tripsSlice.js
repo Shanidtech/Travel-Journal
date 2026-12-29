@@ -4,7 +4,7 @@ import { loadFromStorage, STORAGE_KEYS } from '../../utils/storage';
 
 function loadInitialTrips() {
   const stored = loadFromStorage(STORAGE_KEYS.TRIPS, null);
-  if (Array.isArray(stored) && stored.length > 0) {
+  if (Array.isArray(stored)) {
     return stored;
   }
   return sampleTrips;
@@ -84,5 +84,7 @@ export const {
   clearFilters,
   resetToSampleTrips,
 } = tripsSlice.actions;
+
+export const editTrip = updateTrip;
 
 export default tripsSlice.reducer;
