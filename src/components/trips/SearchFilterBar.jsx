@@ -1,12 +1,29 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { LayoutGrid, ListOrdered, Search, X } from 'lucide-react';
+import {
+  ArrowUpDown,
+  Calendar,
+  LayoutGrid,
+  ListOrdered,
+  Search,
+  X,
+} from 'lucide-react';
 import { TRIP_CATEGORIES } from '../../data/sampleTrips';
 import {
   clearFilters,
   setCategoryFilter,
+  setDateFilter,
   setSearchQuery,
+  setSortBy,
 } from '../../features/trips/tripsSlice';
 import { selectTripFilters } from '../../features/trips/tripSelectors';
+
+const SORT_OPTIONS = [
+  { value: 'newest', label: 'Newest first' },
+  { value: 'oldest', label: 'Oldest first' },
+  { value: 'highest', label: 'Highest rating' },
+  { value: 'lowest', label: 'Lowest rating' },
+  { value: 'alphabetical', label: 'Alphabetical (A–Z)' },
+];
 
 export default function SearchFilterBar({
   viewMode,
@@ -20,14 +37,15 @@ export default function SearchFilterBar({
     filters.searchQuery.trim() !== '' ||
     filters.category !== 'All' ||
     filters.startDate !== '' ||
-    filters.endDate !== '';
+    filters.endDate !== '' ||
+    filters.sortBy !== 'newest';
 
   const categories = ['All', ...TRIP_CATEGORIES];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4 sm:p-6">
+      {/* Row 1: Search + View Mode */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        {/* Search Input */}
         <div className="relative flex-1 lg:max-w-md">
           <Search
             aria-hidden="true"
@@ -43,7 +61,6 @@ export default function SearchFilterBar({
           />
         </div>
 
-        {/* View Toggle & Count */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs font-medium text-[var(--text-muted)]">
             Showing {totalResults} {totalResults === 1 ? 'journey' : 'journeys'}
@@ -84,7 +101,70 @@ export default function SearchFilterBar({
         </div>
       </div>
 
-      {/* Category Pills */}
+      {/* Row 2: Date Range & Sorting */}
+      <div className="grid gap-3 sm:grid-cols-3">
+        <div>
+          <label
+            htmlFor="filter-start-date"
+            className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[var(--text-muted)] uppercase"
+          >
+            <Calendar className="h-3 w-3 text-[var(--accent-gold)]" />
+            From Date
+          </label>
+          <input
+            id="filter-start-date"
+            type="date"
+            value={filters.startDate}
+            onChange={(e) =>
+              dispatch(setDateFilter({ startDate: e.target.value }))
+            }
+            className="editorial-input py-2 text-xs"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="filter-end-date"
+            className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[var(--text-muted)] uppercase"
+          >
+            <Calendar className="h-3 w-3 text-[var(--accent-gold)]" />
+            To Date
+          </label>
+          <input
+            id="filter-end-date"
+            type="date"
+            value={filters.endDate}
+            onChange={(e) =>
+              dispatch(setDateFilter({ endDate: e.target.value }))
+            }
+            className="editorial-input py-2 text-xs"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="filter-sort"
+            className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[var(--text-muted)] uppercase"
+          >
+            <ArrowUpDown className="h-3 w-3 text-[var(--accent-gold)]" />
+            Sort By
+          </label>
+          <select
+            id="filter-sort"
+            value={filters.sortBy}
+            onChange={(e) => dispatch(setSortBy(e.target.value))}
+            className="editorial-input py-2 text-xs"
+          >
+            {SORT_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {/* Row 3: Category Pills & Active Filter Clear */}
       <div className="flex flex-wrap items-center gap-2">
         {categories.map((category) => {
           const isActive = filters.category === category;
@@ -109,10 +189,10 @@ export default function SearchFilterBar({
           <button
             type="button"
             onClick={() => dispatch(clearFilters())}
-            className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-[var(--accent-gold)] transition hover:bg-[var(--bg-muted)]"
+            className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-[var(--accent-gold)] transition hover:bg-[var(--bg-muted)]"
           >
             <X className="h-3.5 w-3.5" />
-            <span>Clear filters</span>
+            <span>Clear all filters</span>
           </button>
         )}
       </div>
