@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="doloSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#17242c"/>
+      <stop offset="55%" stop-color="#4e6268"/>
+      <stop offset="100%" stop-color="#e2c29d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#doloSky)"/>
+  <polygon points="100,620 340,260 560,620" fill="#706b65"/>
+  <polygon points="340,260 430,400 560,620 390,620" fill="#4f4c48"/>
+  <polygon points="480,620 760,210 1050,620" fill="#827a72"/>
+  <polygon points="760,210 890,410 1050,620 820,620" fill="#59544f"/>
+  <path d="M0 600 Q380 540 760 610 T1200 580 L1200 800 L0 800 Z" fill="#1b3429"/>
+</svg>

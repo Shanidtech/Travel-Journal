@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="kyotoSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2d1d1c"/>
+      <stop offset="55%" stop-color="#6b342c"/>
+      <stop offset="100%" stop-color="#d49b6a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#kyotoSky)"/>
+  <circle cx="860" cy="250" r="95" fill="#f8e7c9" opacity="0.85"/>
+  <path d="M0 520 Q280 430 580 500 T1200 470 L1200 800 L0 800 Z" fill="#1b3429" opacity="0.9"/>
+  <path d="M470 480 L730 480 L700 505 L500 505 Z" fill="#120c0b"/>
+  <rect x="530" y="505" width="16" height="120" fill="#120c0b"/>
+  <rect x="654" y="505" width="16" height="120" fill="#120c0b"/>
+  <path d="M0 640 Q420 580 860 640 T1200 610 L1200 800 L0 800 Z" fill="#0d1713"/>
+</svg>

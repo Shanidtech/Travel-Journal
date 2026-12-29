@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <rect width="1200" height="800" fill="#1e2d27"/>
+  <polygon points="0,600 450,240 900,600" fill="#3a4c44"/>
+  <polygon points="520,560 720,420 920,560" fill="#8a6842"/>
+  <rect x="570" y="560" width="300" height="120" fill="#594128"/>
+  <rect x="690" y="595" width="48" height="48" fill="#f5dfb0"/>
+  <path d="M0 670 L1200 670 L1200 800 L0 800 Z" fill="#101d18"/>
+</svg>

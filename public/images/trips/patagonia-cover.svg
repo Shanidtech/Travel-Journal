@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="pataSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2027"/>
+      <stop offset="55%" stop-color="#284b59"/>
+      <stop offset="100%" stop-color="#87aeb8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#pataSky)"/>
+  <polygon points="330,540 430,190 520,540" fill="#464d52"/>
+  <polygon points="500,540 605,150 700,540" fill="#5c646b"/>
+  <polygon points="680,540 780,220 880,540" fill="#3a4045"/>
+  <rect y="540" width="1200" height="260" fill="#1b4d54"/>
+</svg>

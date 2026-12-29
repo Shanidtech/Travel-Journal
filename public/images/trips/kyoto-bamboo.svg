@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <rect width="1200" height="800" fill="#13261d"/>
+  <g stroke="#2c4f3d" stroke-width="26" opacity="0.8">
+    <line x1="180" y1="0" x2="210" y2="800"/><line x1="340" y1="0" x2="320" y2="800"/>
+    <line x1="560" y1="0" x2="590" y2="800"/><line x1="780" y1="0" x2="750" y2="800"/>
+    <line x1="990" y1="0" x2="1020" y2="800"/>
+  </g>
+  <circle cx="600" cy="340" r="220" fill="#d4af6a" opacity="0.14"/>
+</svg>

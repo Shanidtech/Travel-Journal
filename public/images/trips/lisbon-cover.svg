@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="lisbonSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#263847"/>
+      <stop offset="55%" stop-color="#6b7e8a"/>
+      <stop offset="100%" stop-color="#f2cda0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#lisbonSky)"/>
+  <rect y="540" width="1200" height="260" fill="#224557"/>
+  <rect x="160" y="340" width="180" height="220" fill="#d9c6b0"/>
+  <rect x="340" y="380" width="160" height="180" fill="#c77858"/>
+  <rect x="500" y="320" width="190" height="240" fill="#e6dccd"/>
+  <rect x="690" y="370" width="170" height="190" fill="#4f748c"/>
+</svg>
